@@ -1,0 +1,21 @@
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  h2 { font-size: 1.5rem; font-weight: 700; }
+}
+
+.form-card { max-width: 560px; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 130px;
+  gap: 1rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: .75rem;
+  margin-top: .5rem;
+}

@@ -1,0 +1,27 @@
+<nav class="navbar">
+  <div class="navbar-inner">
+
+    <a class="brand" routerLink="/">SecurePay</a>
+
+    <div class="nav-links" *ngIf="authService.isLoggedIn">
+      <a routerLink="/payments"  routerLinkActive="active">Payments</a>
+      <a routerLink="/dashboard" routerLinkActive="active" *ngIf="authService.isAdmin">Dashboard</a>
+      <a routerLink="/merchants" routerLinkActive="active" *ngIf="authService.isAdmin">Merchants</a>
+    </div>
+
+    <div class="nav-right">
+      <ng-container *ngIf="authService.isLoggedIn; else guestLinks">
+        <span class="user-info">
+          {{ authService.currentUser?.fullName }}
+          <span class="role-badge">{{ authService.currentUser?.role }}</span>
+        </span>
+        <button class="btn btn-secondary btn-sm" (click)="logout()">Logout</button>
+      </ng-container>
+      <ng-template #guestLinks>
+        <a routerLink="/login"    class="btn btn-secondary btn-sm">Sign In</a>
+        <a routerLink="/register" class="btn btn-primary btn-sm">Register</a>
+      </ng-template>
+    </div>
+
+  </div>
+</nav>

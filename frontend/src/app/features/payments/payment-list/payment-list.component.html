@@ -1,0 +1,89 @@
+<div class="page-header">
+  <div>
+    <h2>Payments</h2>
+    <p class="text-muted" *ngIf="page">{{ page.totalElements | number }} total results</p>
+  </div>
+  <a routerLink="/payments/new" class="btn btn-primary">+ New Payment</a>
+</div>
+
+<!-- Filters -->
+<div class="card filters-card">
+  <form [formGroup]="filterForm" (ngSubmit)="applyFilters()" class="filters-form">
+
+    <div class="form-group">
+      <label>Status</label>
+      <select formControlName="status">
+        <option value="">All statuses</option>
+        <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Merchant</label>
+      <select formControlName="merchantId">
+        <option value="">All merchants</option>
+        <option *ngFor="let m of merchants" [value]="m.id">{{ m.name }}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>From</label>
+      <input type="datetime-local" formControlName="from">
+    </div>
+
+    <div class="form-group">
+      <label>To</label>
+      <input type="datetime-local" formControlName="to">
+    </div>
+
+    <div class="filter-actions">
+      <button type="submit" class="btn btn-primary btn-sm">Apply</button>
+      <button type="button" class="btn btn-secondary btn-sm" (click)="resetFilters()">Reset</button>
+    </div>
+
+  </form>
+</div>
+
+<div *ngIf="error" class="alert alert-error">{{ error }}</div>
+<div *ngIf="loading" class="loading-state">Loading payments...</div>
+
+<!-- Table -->
+<div class="card table-wrap" *ngIf="!loading">
+  <table>
+    <thead>
+      <tr>
+        <th>Reference</th>
+        <th>Merchant</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Date</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of payments">
+        <td><code>{{ p.referenceNumber }}</code></td>
+        <td>{{ p.merchantName }}</td>
+        <td>{{ p.amount | currency:p.currency }}</td>
+        <td><span class="badge" [ngClass]="statusBadge(p.status)">{{ p.status }}</span></td>
+        <td>{{ p.createdAt | date:'dd MMM yyyy HH:mm' }}</td>
+        <td><a [routerLink]="['/payments', p.id]" class="btn btn-secondary btn-sm">View</a></td>
+      </tr>
+      <tr *ngIf="payments.length === 0">
+        <td colspan="6" class="empty-state">No payments found</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Pagination -->
+  <div class="pagination" *ngIf="page && page.totalPages > 1">
+    <button (click)="goToPage(currentPage - 1)" [disabled]="page.first">&lsaquo;</button>
+    <button
+      *ngFor="let p of pages()"
+      (click)="goToPage(p)"
+      [class.active]="p === currentPage">
+      {{ p + 1 }}
+    </button>
+    <button (click)="goToPage(currentPage + 1)" [disabled]="page.last">&rsaquo;</button>
+  </div>
+</div>

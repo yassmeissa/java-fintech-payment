@@ -1,0 +1,59 @@
+<div class="page-header">
+  <h2>Dashboard</h2>
+  <p class="text-muted">Platform-wide payment statistics</p>
+</div>
+
+<div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+<div *ngIf="loading" class="loading-state">Loading statistics...</div>
+
+<ng-container *ngIf="stats && !loading">
+
+  <!-- KPI Cards -->
+  <div class="stats-grid">
+
+    <div class="stat-card card">
+      <span class="stat-label">Total Payments</span>
+      <span class="stat-value">{{ stats.totalPayments | number }}</span>
+    </div>
+
+    <div class="stat-card card">
+      <span class="stat-label">Success Rate</span>
+      <span class="stat-value success">{{ stats.successRate }}%</span>
+      <span class="stat-sub">{{ stats.successfulPayments }} successful</span>
+    </div>
+
+    <div class="stat-card card">
+      <span class="stat-label">Failed</span>
+      <span class="stat-value danger">{{ stats.failedPayments | number }}</span>
+    </div>
+
+    <div class="stat-card card">
+      <span class="stat-label">Pending</span>
+      <span class="stat-value warning">{{ stats.pendingPayments | number }}</span>
+    </div>
+
+    <div class="stat-card card">
+      <span class="stat-label">Total Volume</span>
+      <span class="stat-value">{{ stats.totalAmount | currency:'USD' }}</span>
+    </div>
+
+    <div class="stat-card card">
+      <span class="stat-label">Successful Volume</span>
+      <span class="stat-value success">{{ stats.successAmount | currency:'USD' }}</span>
+    </div>
+
+    <div class="stat-card card">
+      <span class="stat-label">Active Merchants</span>
+      <span class="stat-value">{{ stats.totalMerchants | number }}</span>
+    </div>
+
+  </div>
+
+  <!-- Quick actions -->
+  <div class="quick-actions">
+    <a routerLink="/payments" class="btn btn-primary">View All Payments</a>
+    <a routerLink="/merchants" class="btn btn-secondary">Manage Merchants</a>
+  </div>
+
+</ng-container>

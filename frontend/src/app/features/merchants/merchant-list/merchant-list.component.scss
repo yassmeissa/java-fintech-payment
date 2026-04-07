@@ -1,0 +1,8 @@
+.page-header {
+  display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.25rem;
+  h2 { font-size: 1.5rem; font-weight: 700; }
+  .text-muted { color: var(--text-muted); font-size: .85rem; }
+}
+.loading-state { color: var(--text-muted); padding: 2rem 0; }
+.empty-state   { text-align: center; color: var(--text-muted); padding: 2rem; }
+.actions       { display: flex; gap: .4rem; }

@@ -1,0 +1,161 @@
+/* ─── Global Styles ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary:       #2563eb;
+  --primary-dark:  #1d4ed8;
+  --success:       #16a34a;
+  --danger:        #dc2626;
+  --warning:       #d97706;
+  --bg:            #f1f5f9;
+  --surface:       #ffffff;
+  --border:        #e2e8f0;
+  --text:          #0f172a;
+  --text-muted:    #64748b;
+  --radius:        8px;
+  --shadow:        0 1px 3px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.08);
+  --shadow-md:     0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -2px rgba(0,0,0,.1);
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ─── Card ──────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+}
+
+/* ─── Buttons ───────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .5rem 1.25rem;
+  border-radius: var(--radius);
+  font-size: .875rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: background .15s, opacity .15s;
+
+  &:disabled { opacity: .5; cursor: not-allowed; }
+  &-primary  { background: var(--primary); color: #fff; }
+  &-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  &-secondary { background: #e2e8f0; color: var(--text); }
+  &-secondary:hover:not(:disabled) { background: #cbd5e1; }
+  &-danger   { background: var(--danger); color: #fff; }
+  &-sm       { padding: .35rem .85rem; font-size: .8rem; }
+  &-full     { width: 100%; justify-content: center; }
+}
+
+/* ─── Form Controls ─────────────────────────────────────────────── */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  margin-bottom: 1rem;
+
+  label { font-weight: 500; font-size: .8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; }
+
+  input, select, textarea {
+    padding: .55rem .75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: .9rem;
+    outline: none;
+    width: 100%;
+    transition: border-color .15s;
+
+    &:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+    &.ng-invalid.ng-touched { border-color: var(--danger); }
+  }
+
+  .error-msg { color: var(--danger); font-size: .78rem; }
+}
+
+/* ─── Badges ─────────────────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: .2rem .6rem;
+  border-radius: 99px;
+  font-size: .75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+
+  &-success  { background: #dcfce7; color: #15803d; }
+  &-danger   { background: #fee2e2; color: #b91c1c; }
+  &-warning  { background: #fef3c7; color: #92400e; }
+  &-info     { background: #dbeafe; color: #1e40af; }
+}
+
+/* ─── Table ──────────────────────────────────────────────────────── */
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th, td {
+    padding: .75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  th { background: #f8fafc; font-weight: 600; font-size: .78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; }
+  tr:hover td { background: #f8fafc; }
+}
+
+/* ─── Alert ──────────────────────────────────────────────────────── */
+.alert {
+  padding: .75rem 1rem;
+  border-radius: var(--radius);
+  font-size: .875rem;
+  margin-bottom: 1rem;
+
+  &-error   { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  &-success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+}
+
+/* ─── Spinner ────────────────────────────────────────────────────── */
+.spinner {
+  display: inline-block;
+  width: 20px; height: 20px;
+  border: 2px solid rgba(255,255,255,.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .6s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ─── Pagination ─────────────────────────────────────────────────── */
+.pagination {
+  display: flex;
+  gap: .4rem;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 1rem;
+
+  button {
+    padding: .3rem .7rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    cursor: pointer;
+    font-size: .85rem;
+
+    &:disabled { opacity: .4; cursor: not-allowed; }
+    &.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  }
+}

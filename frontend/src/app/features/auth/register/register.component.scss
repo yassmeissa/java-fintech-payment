@@ -1,0 +1,16 @@
+// Reuses same layout as login
+.auth-page {
+  min-height: calc(100vh - 60px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+.auth-card { width: 100%; max-width: 420px; }
+.auth-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  .logo { font-size: 1.8rem; font-weight: 700; color: var(--primary); letter-spacing: -0.02em; }
+  .subtitle { color: var(--text-muted); margin-top: .25rem; }
+}
+.auth-footer { text-align: center; margin-top: 1.25rem; color: var(--text-muted); font-size: .875rem; }

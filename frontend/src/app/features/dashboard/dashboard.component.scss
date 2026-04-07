@@ -1,0 +1,34 @@
+.page-header {
+  margin-bottom: 1.5rem;
+  h2 { font-size: 1.5rem; font-weight: 700; }
+  .text-muted { color: var(--text-muted); margin-top: .25rem; }
+}
+
+.loading-state { color: var(--text-muted); padding: 2rem 0; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+
+  .stat-label { font-size: .75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; }
+  .stat-value { font-size: 1.8rem; font-weight: 700; line-height: 1; }
+  .stat-sub   { font-size: .8rem; color: var(--text-muted); }
+
+  .success { color: var(--success); }
+  .danger  { color: var(--danger); }
+  .warning { color: var(--warning); }
+}
+
+.quick-actions {
+  display: flex;
+  gap: .75rem;
+  flex-wrap: wrap;
+}

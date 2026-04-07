@@ -1,0 +1,46 @@
+<div class="auth-page">
+  <div class="auth-card card">
+    <div class="auth-header">
+      <h1 class="logo">SecurePay</h1>
+      <p class="subtitle">Create your account</p>
+    </div>
+
+    <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <input id="fullName" type="text" formControlName="fullName" placeholder="Alice Smith">
+        <span *ngIf="fullName.invalid && fullName.touched" class="error-msg">
+          {{ fullName.hasError('required') ? 'Full name is required' : 'Minimum 2 characters' }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" placeholder="you@example.com">
+        <span *ngIf="email.invalid && email.touched" class="error-msg">
+          {{ email.hasError('required') ? 'Email is required' : 'Invalid email format' }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" type="password" formControlName="password" placeholder="Min. 8 characters">
+        <span *ngIf="password.invalid && password.touched" class="error-msg">
+          {{ password.hasError('required') ? 'Password is required' : 'Minimum 8 characters' }}
+        </span>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full" [disabled]="loading">
+        <span *ngIf="loading" class="spinner"></span>
+        {{ loading ? 'Creating account...' : 'Create Account' }}
+      </button>
+    </form>
+
+    <p class="auth-footer">
+      Already have an account? <a routerLink="/login">Sign in</a>
+    </p>
+  </div>
+</div>

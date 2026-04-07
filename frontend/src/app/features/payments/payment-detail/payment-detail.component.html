@@ -1,0 +1,50 @@
+<div class="page-header">
+  <a routerLink="/payments" class="btn btn-secondary btn-sm">&larr; Back</a>
+  <h2>Payment Detail</h2>
+</div>
+
+<div *ngIf="error" class="alert alert-error">{{ error }}</div>
+<div *ngIf="loading" class="loading-state">Loading...</div>
+
+<div class="card detail-card" *ngIf="payment && !loading">
+
+  <div class="detail-header">
+    <div>
+      <code class="ref">{{ payment.referenceNumber }}</code>
+      <span class="badge" [ngClass]="statusBadge(payment.status)" style="margin-left:.75rem">
+        {{ payment.status }}
+      </span>
+    </div>
+    <div class="amount">{{ payment.amount | currency:payment.currency }}</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <dl class="detail-grid">
+    <div>
+      <dt>Merchant</dt>
+      <dd>{{ payment.merchantName }}</dd>
+    </div>
+    <div>
+      <dt>Currency</dt>
+      <dd>{{ payment.currency }}</dd>
+    </div>
+    <div>
+      <dt>Created by</dt>
+      <dd>{{ payment.userEmail }}</dd>
+    </div>
+    <div>
+      <dt>Created at</dt>
+      <dd>{{ payment.createdAt | date:'dd MMM yyyy HH:mm:ss' }}</dd>
+    </div>
+    <div>
+      <dt>Last updated</dt>
+      <dd>{{ payment.updatedAt | date:'dd MMM yyyy HH:mm:ss' }}</dd>
+    </div>
+    <div *ngIf="payment.description">
+      <dt>Description</dt>
+      <dd>{{ payment.description }}</dd>
+    </div>
+  </dl>
+
+</div>

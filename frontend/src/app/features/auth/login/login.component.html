@@ -1,0 +1,40 @@
+<div class="auth-page">
+  <div class="auth-card card">
+    <div class="auth-header">
+      <h1 class="logo">SecurePay</h1>
+      <p class="subtitle">Sign in to your account</p>
+    </div>
+
+    <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email"
+               placeholder="you@example.com" autocomplete="email">
+        <span *ngIf="email.invalid && email.touched" class="error-msg">
+          {{ email.hasError('required') ? 'Email is required' : 'Invalid email format' }}
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" type="password" formControlName="password"
+               placeholder="••••••••" autocomplete="current-password">
+        <span *ngIf="password.invalid && password.touched" class="error-msg">
+          Password is required
+        </span>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full" [disabled]="loading">
+        <span *ngIf="loading" class="spinner"></span>
+        {{ loading ? 'Signing in...' : 'Sign In' }}
+      </button>
+    </form>
+
+    <p class="auth-footer">
+      Don't have an account? <a routerLink="/register">Create one</a>
+    </p>
+  </div>
+</div>
